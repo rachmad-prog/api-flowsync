@@ -31,6 +31,13 @@
 const { Sequelize } = require("sequelize");
 require("dotenv").config();
 
+// PENTING: require eksplisit ini WAJIB ada.
+// Sequelize me-load driver 'pg' secara dinamis berdasarkan opsi `dialect: "postgres"`,
+// jadi bundler Vercel (@vercel/nft) tidak bisa mendeteksinya lewat static analysis
+// dan akan MENGECUALIKAN 'pg' dari deployment -> runtime error
+// "Please install pg package manually" walau pg ada di package.json & node_modules lokal.
+require("pg");
+
 // Sequelize langsung membaca string DATABASE_URL dari .env
 const sequelize = new Sequelize(process.env.DATABASE_URL, {
   dialect: "postgres",
