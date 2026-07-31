@@ -59,7 +59,13 @@ const connectDB = async () => {
     console.log("✅ Models synchronized");
   } catch (error) {
     console.error("❌ DB Error:", error);
-    process.exit(1);
+    // NOTE: jangan process.exit() di sini. Di Vercel, ini adalah lambda
+    // yang bisa hidup lintas request (warm invocation) — process.exit()
+    // akan mematikan seluruh function process, bukan cuma request ini.
+    // Lempar errornya, biar pemanggil (server.js) yang memutuskan:
+    // - lokal: startServer() menangkapnya lalu boleh exit
+    // - Vercel: cukup dicatat di log, request berikutnya akan retry
+    throw error;
   }
 };
 

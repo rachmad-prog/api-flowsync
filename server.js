@@ -117,4 +117,18 @@ const startServer = async () => {
   }
 };
 
-startServer();
+if (process.env.VERCEL) {
+  // Running as a Vercel serverless function: don't call app.listen(),
+  // Vercel's Node runtime handles the HTTP server itself and just needs
+  // the Express app exported below. We still need the DB connected,
+  // so we kick it off here and let requests await pool readiness lazily
+  // inside connectDB() (idempotent on warm invocations).
+  connectDB().catch((error) => {
+    console.error("Failed to connect DB on Vercel cold start:", error);
+  });
+} else {
+  // Local / traditional Node hosting: run a real long-lived server.
+  startServer();
+}
+
+module.exports = app;
