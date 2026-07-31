@@ -43,7 +43,7 @@ const emailTemplates = {
           <li>🔔 Dapatkan notifikasi update</li>
         </ul>
         <p>Mulai buat proyek pertamamu sekarang!</p>
-        <a href="${process.env.FRONTEND_URL || "http://https://flowsync.vercel.app"}" 
+        <a href="${process.env.FRONTEND_URL || "https://flowsync.vercel.app"}" 
            style="display: inline-block; background: #6366f1; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px; margin-top: 10px;">
           Buka Dashboard
         </a>
@@ -83,7 +83,7 @@ const emailTemplates = {
           <p><strong>Status:</strong> ✅ Berhasil</p>
         </div>
         <p>Nikmati semua fitur premium sekarang!</p>
-        <a href="${process.env.FRONTEND_URL || "http://https://flowsync.vercel.app"}/dashboard" 
+        <a href="${process.env.FRONTEND_URL || "https://flowsync.vercel.app"}/dashboard" 
            style="display: inline-block; background: #6366f1; color: white; padding: 12px 24px; text-decoration: none; border-radius: 6px;">
           Buka Dashboard
         </a>
