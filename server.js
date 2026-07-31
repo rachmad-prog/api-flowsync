@@ -36,7 +36,7 @@ const app = express();
 // ============================================
 app.use(
   cors({
-    origin: process.env.FRONTEND_URL || "http://https://flowsync.vercel.app",
+    origin: process.env.FRONTEND_URL || "https://flowsync-six-mocha.vercel.app",
     credentials: true,
   }),
 );
@@ -101,9 +101,13 @@ const startServer = async () => {
     await connectDB();
     app.listen(PORT, () => {
       console.log(`\n🚀 Server running on port ${PORT}`);
-      console.log(`📡 API: http://localhost:${PORT}/api`);
-      console.log(`🔐 Auth: http://localhost:${PORT}/api/auth`);
-      console.log(`💳 Payments: http://localhost:${PORT}/api/payments`);
+      console.log(`📡 API: https://flowsync-six-mocha.vercel.app:${PORT}/api`);
+      console.log(
+        `🔐 Auth: https://flowsync-six-mocha.vercel.app:${PORT}/api/auth`,
+      );
+      console.log(
+        `💳 Payments: https://flowsync-six-mocha.vercel.app:${PORT}/api/payments`,
+      );
       console.log(`📧 Nodemailer: Ready`);
       console.log(`🔑 Google OAuth: Ready\n`);
     });

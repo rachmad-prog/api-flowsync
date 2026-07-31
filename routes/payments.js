@@ -70,9 +70,9 @@ router.post(
           },
         ],
         callbacks: {
-          finish: `${process.env.FRONTEND_URL || "https://flowsync.vercel.app"}/payment/success`,
-          error: `${process.env.FRONTEND_URL || "https://flowsync.vercel.app"}/payment/failed`,
-          pending: `${process.env.FRONTEND_URL || "https://flowsync.vercel.app"}/payment/pending`,
+          finish: `${process.env.FRONTEND_URL || "https://flowsync-six-mocha.vercel.app"}/payment/success`,
+          error: `${process.env.FRONTEND_URL || "https://flowsync-six-mocha.vercel.app"}/payment/failed`,
+          pending: `${process.env.FRONTEND_URL || "https://flowsync-six-mocha.vercel.app"}/payment/pending`,
         },
       };
 

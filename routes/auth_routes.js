@@ -139,7 +139,7 @@ router.post(
         { expiresIn: "1h" },
       );
 
-      const resetUrl = `${process.env.FRONTEND_URL || "https://flowsync.vercel.app"}/reset-password?token=${resetToken}`;
+      const resetUrl = `${process.env.FRONTEND_URL || "https://flowsync-six-mocha.vercel.app"}/reset-password?token=${resetToken}`;
 
       // Kirim email reset password
       const resetEmail = emailTemplates.passwordReset(user.name, resetUrl);
@@ -223,12 +223,12 @@ router.get(
       }
 
       // Redirect ke frontend dengan token
-      const redirectUrl = `${process.env.FRONTEND_URL || "https://flowsync.vercel.app"}/auth/callback?token=${token}`;
+      const redirectUrl = `${process.env.FRONTEND_URL || "https://flowsync-six-mocha.vercel.app"}/auth/callback?token=${token}`;
       res.redirect(redirectUrl);
     } catch (error) {
       console.error("Google callback error:", error);
       res.redirect(
-        `${process.env.FRONTEND_URL || "https://flowsync.vercel.app"}/login?error=auth_failed`,
+        `${process.env.FRONTEND_URL || "https://flowsync-six-mocha.vercel.app"}/login?error=auth_failed`,
       );
     }
   },
